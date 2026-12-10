@@ -27,6 +27,21 @@ footer{text-align:center;border-top:1px solid var(--line);padding:23px;color:#98
 @media(max-width:760px){.nav{height:65px}.navlinks{display:none}.hero{min-height:auto;padding:110px 0 42px}.topmeta{top:77px;font-size:11px}.topmeta b{font-size:11px}.hero-number{top:145px;left:calc(50% - 220px);font-size:390px}.portrait{height:345px;width:min(285px,74vw)}.intro{padding:22px 19px;border-radius:20px;margin-top:-12px}.years{font-size:15px}.intro p{font-size:14px}.herofoot{margin-top:24px}.section{padding:62px 0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile .image-wrap{aspect-ratio:1.05}.tile-info{padding:11px}.tile-info strong{font-size:12px}.aboutgrid{grid-template-columns:1fr}.glass{padding:22px}}
 @media(max-width:440px){.gallery{grid-template-columns:1fr}.tile .image-wrap{aspect-ratio:1.3}.topmeta>div:nth-child(2){display:none}.hero-number{left:calc(50% - 180px);font-size:330px;top:155px}.portrait{height:330px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.tile{animation:tileIn .55s both;will-change:transform}
+.tile:nth-child(3n+2){animation-delay:.05s}.tile:nth-child(3n){animation-delay:.1s}
+@keyframes tileIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.tile:hover{transform:translateY(-6px) scale(1.012)}
+.detail-panel{width:min(920px,96vw);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:center;background:#0d1911;border:1px solid #d7ad4b66;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000b;animation:pop .25s}
+.detail-panel img{width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:#050906}
+.detail-copy{text-align:right;padding:10px}
+.detail-kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px}
+.detail-copy h3{font-size:clamp(23px,3vw,32px);line-height:1.5;margin:9px 0;color:#fff}
+.detail-copy p{color:#c8d4ca;line-height:2;margin:8px 0}
+.detail-client{margin-top:17px;padding:12px 14px;border-right:3px solid var(--green);background:#ffffff09;border-radius:8px;color:#e7eee8}
+.detail-close{position:fixed;top:18px;left:18px}
+@media(max-width:680px){.detail-panel{grid-template-columns:1fr;gap:10px;padding:14px}.detail-panel img{max-height:52vh}.detail-copy{padding:4px 8px}.detail-copy h3{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -45,19 +60,73 @@ footer{text-align:center;border-top:1px solid var(--line);padding:23px;color:#98
 <section class="section" id="about"><div class="wrap"><div class="sectionhead"><span class="eyebrow">PROFILE</span><h2>المهارات والخبرات</h2><p>أدوات التصميم والعمل الطباعي</p><div class="goldline"></div></div><div class="aboutgrid"><div class="glass"><h3>نبذة مهنية</h3><p>مصمم جرافيك من البصرة، بخبرة تزيد على 6 سنوات في مجال المطابع. أعمل على تحويل الأفكار إلى تصاميم واضحة وعملية، مع اهتمام بالتفاصيل وجودة الإخراج.</p></div><div class="glass"><h3>البرامج</h3><div class="skills"><span class="skill">Adobe Photoshop</span><span class="skill">Adobe Illustrator</span><span class="skill">CorelDRAW</span><span class="skill">ArtCAM</span><span class="skill">RDWorks</span></div></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="glass contact"><span class="eyebrow">GET IN TOUCH</span><h2>للتواصل والعمل</h2><p>يسعدني التواصل بخصوص فرص العمل أو المشاريع التصميمية.</p><div class="contactlinks"><a class="contactbtn" href="tel:07765059115">اتصال: 07765059115</a><a class="contactbtn alt" href="mailto:kazmqwe1@gmail.com">kazmqwe1@gmail.com</a><a class="contactbtn alt" href="https://wa.me/9647765059115" target="_blank" rel="noopener">واتساب</a></div></div></div></section>
 </main><footer>© <span id="year"></span> كاظم نجم — جميع الحقوق محفوظة</footer>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض التصميم"><button class="close" id="close" aria-label="إغلاق">×</button><button class="step prev" id="prev" aria-label="السابق">›</button><img id="lightimg" alt="عرض التصميم"><button class="step next" id="next" aria-label="التالي">‹</button></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="تفاصيل التصميم"><button class="close detail-close" id="close" aria-label="إغلاق">×</button><button class="step prev" id="prev" aria-label="السابق">›</button><div class="detail-panel"><img id="lightimg" alt="عرض التصميم"><div class="detail-copy"><span class="detail-kicker" id="detailcat"></span><h3 id="detailtitle"></h3><p id="detaildesc"></p><div class="detail-client" id="detailclient"></div></div></div><button class="step next" id="next" aria-label="التالي">‹</button></div>
 <script>
 const data={
  cnc:Array.from({length:14},(_,i)=>`site-assets/cnc/${String(i+1).padStart(2,'0')}.jpg`),
  social:Array.from({length:17},(_,i)=>`site-assets/social/${String(i+1).padStart(2,'0')}.jpg`),
  print:Array.from({length:15},(_,i)=>`site-assets/print/${String(i+1).padStart(2,'0')}.jpg`)
 };
-const labels={cnc:'تصميم ضوئي CNC',social:'تصميم سوشيال ميديا',print:'تصميم مطبوعات'};
+const works={
+cnc:[
+["واجهة مضيئة – Basra Bowling Center","تصميم وتنفيذ واجهة إعلانية مضيئة لمركز البولينغ، مع إبراز الشعار والهوية بالإنارة.","الجهة: Basra Bowling Center"],
+["يافطة واجهة بخط عربي","تصميم واجهة خارجية بحروف عربية بارزة وتوزيع أفقي مناسب للمبنى.","الجهة: غير محددة بالصورة"],
+["لوحة واجهة مركز تجاري","تصميم لوحة تعريفية لواجهة محل، مع تنظيم اسم النشاط والمعلومات البصرية.","الجهة: اسم المركز ظاهر على اللوحة"],
+["لوحة مضيئة – شركة جبار عامر عبد","تصميم لوحة ضوئية لواجهة شركة، مع إبراز الاسم والخدمات وأرقام التواصل.","الجهة: شركة جبار عامر عبد"],
+["واجهة كافيتريا نور النبوة","تصميم واجهة مضيئة لكافيتريا، بألوان بارزة وعناصر مناسبة لطبيعة النشاط.","الجهة: كافيتريا نور النبوة"],
+["لوحة صيانة وتبريد – التسهيل","تصميم لوحة مضيئة لمحل صيانة وتبريد، مع زخرفة علوية وتباين واضح للنص.","الجهة: التسهيل"],
+["لوحة شاورما الزعيم","تصميم لوحة إعلانية مضيئة لمطعم شاورما، مع سهم إرشادي وبيانات التواصل.","الجهة: شاورما الزعيم"],
+["واجهة مكتبة","تصميم لوحة واجهة خارجية لمكتبة، مع إبراز الاسم والخدمات بخط واضح.","الجهة: اسم المكتبة ظاهر بالصورة"],
+["واجهة مطعم Ja'toma","تصميم حروف مضيئة لواجهة مطعم، مع دمج الشعار والعناصر البصرية للعلامة.","الجهة: Ja'toma"],
+["واجهة مطعم Ja'toma – زاوية ثانية","تطبيق بصري آخر لهوية المطعم على الواجهة الخارجية مع توزيع الحروف والإضاءة.","الجهة: Ja'toma"],
+["لوحة دكان القطة للتبريد والتكييف","تصميم لوحة مضيئة لمحل خدمات التبريد والتكييف، مع ترتيب الاسم والخدمات.","الجهة: دكان القطة"],
+["لوحة مطبعة العرّاب – ضوئي CNC","تصميم لوحة حروف وزخارف مضيئة لمطبعة العرّاب، مع إبراز الاسم بإضاءة لونية واضحة.","الجهة: مطبعة العرّاب"],
+["لوحة الرحمن للأجهزة الكهربائية","تصميم لوحة مضيئة لمحل أجهزة كهربائية، مع إظهار الاسم والعلامات التجارية.","الجهة: الرحمن للأجهزة الكهربائية"],
+["لوحة واجهة محل – حروف مضيئة","تصميم لوحة واجهة تجارية مضيئة بألوان متعددة وحروف بارزة لزيادة وضوح المحل ليلاً.","الجهة: اسم المحل ظاهر بالصورة"]
+],
+social:[
+["هوية NatureNest – الشعار","تصميم شعار لعلامة NatureNest بأسلوب نباتي هادئ يعكس الطابع الطبيعي.","الجهة: NatureNest"],
+["تصميم شعار Qimma – فكرة بصرية","تطوير فكرة شعار كتابية لعلامة Qimma باستخدام معالجة خطية عربية/إنجليزية.","الجهة: Qimma"],
+["شعار Qimma","تصميم شعار كتابي للعلامة مع معالجة لونية ذهبية على خلفية داكنة.","الجهة: Qimma"],
+["هوية بصرية Qimma","تطبيقات الهوية البصرية للعلامة، تشمل الألوان والعناصر المطبوعة والاستخدامات المختلفة.","الجهة: Qimma"],
+["منشور تعريفي – NatureNest","تصميم منشور ترويجي يعرض هوية العلامة وتطبيقها على عبوة ومنتج.","الجهة: NatureNest"],
+["إعلان منتج مشروب","تصميم إعلان منتج بأسلوب تصويري يبرز العبوة ضمن مشهد طبيعي.","الجهة: علامة Jams الظاهرة بالتصميم"],
+["فكرة شعار 22 Cafe","تصميم فكرة شعار لمقهى باستخدام رمز فنجان القهوة وتكوين بسيط.","الجهة: 22 Cafe"],
+["شعار 22 Cafe","تصميم شعار مقهى بطابع تراثي وألوان دافئة.","الجهة: 22 Cafe"],
+["شعار NatureNest – نسخة بديلة","نسخة لونية أخرى من شعار NatureNest للاستخدام على خلفية خضراء.","الجهة: NatureNest"],
+["هوية 22 Cafe","تطبيقات الهوية البصرية للمقهى على الأكواب والعبوات والمواد التعريفية.","الجهة: 22 Cafe"],
+["إعلان عيادة المها – تبييض الأسنان","تصميم منشور طبي ترويجي لخدمة تبييض الأسنان مع إبراز العرض والمعلومات.","الجهة: عيادة المها لطب الأسنان"],
+["إعلان عيادة المها – تنظيف الأسنان","تصميم منشور توعوي/ترويجي لخدمات الأسنان مع إبراز الفائدة والسعر الظاهر.","الجهة: عيادة المها لطب الأسنان"],
+["إعلان وجبة بطاطا مقلية","تصميم إعلان غذائي بأسلوب تحذيري لافت مع إبراز المنتج والهوية.","الجهة: العلامة الظاهرة على التصميم"],
+["منشور عيادة المها – ابتسامة","تصميم منشور ترويجي لخدمات تجميل الأسنان مع صورة ابتسامة واضحة.","الجهة: عيادة المها لطب الأسنان"],
+["منشور عيادة المها – ابتسامة العمر","تصميم منشور توعوي/ترويجي لخدمات العناية بالأسنان مع إبراز الرسالة الرئيسية.","الجهة: عيادة المها لطب الأسنان"],
+["إعلان وجبة – حملة غذائية","تصميم إعلان مطعم يركز على صورة الوجبة وتقديمها بأسلوب بصري جذاب.","الجهة: اسم المطعم ظاهر على التصميم"],
+["إعلان بيتزا – معالجة إبداعية","تصميم إعلان بيتزا بفكرة بصرية غير تقليدية تدمج المنتج مع صورة العين.","الجهة: العلامة الظاهرة على التصميم"]
+],
+print:[
+["بانر إعلاني أفقي","تصميم بانر أفقي للطباعة والاستخدام الإعلاني الخارجي.","الجهة: غير محددة بالصورة"],
+["بوستر موسم الأعياد","تصميم بوستر عمودي بطابع احتفالي وألوان موسمية.","الجهة: تصميم موسمي"],
+["بوستر زورو كاسنا – مناسبات تنتظركم","تصميم بوستر ترويجي عمودي لحملة مناسبات بطابع احتفالي.","الجهة: زورو كاسنا"],
+["ستاند إعلاني – PlayStation","تصميم ستاند عمودي ترويجي يتضمن عروضاً ورموز QR ومعلومات المنتجات.","الجهة: غير محددة بالصورة"],
+["بوستر مناسبة وذكرى","تصميم بوستر تذكاري يتضمن صورة ونصاً ومعلومات مناسبة.","الجهة: حسب النص الظاهر في التصميم"],
+["بوستر سوبر ماركت بوابة الخليج","تصميم إعلان عمودي لمتجر يعرض المنتجات والعروض بشكل مباشر.","الجهة: سوبر ماركت بوابة الخليج"],
+["بوستر مكتبة الزهراء","تصميم بوستر إعلاني لمكتبة يعرض الخدمات والقرطاسية والأجهزة.","الجهة: مكتبة الزهراء"],
+["بانر معهد الشمال","تصميم بانر تعريفي لمعهد مع إبراز معلومات التواصل والخدمات.","الجهة: معهد الشمال"],
+["بوستر مفروشات المشاري","تصميم إعلان لمفروشات يعرض المنتجات والهوية ووسائل التواصل.","الجهة: مفروشات المشاري"],
+["بوستر مدرسي – نتائج وتكريم","تصميم بوستر مدرسي يعرض صور الطلبة والنتائج ضمن ترتيب واضح.","الجهة: المدرسة الظاهرة على التصميم"],
+["منيو/بوستر كوفي الملكي","تصميم إعلان لمقهى يعرض المشروبات والمنتجات ضمن تكوين عمودي.","الجهة: كوفي الملكي"],
+["بوستر يوسف للملابس","تصميم بوستر لمتجر ملابس يعرض العلامات والمنتجات وبيانات التواصل.","الجهة: يوسف للملابس"],
+["منشور خدمات عيادة الأسنان","تصميم منشور تعريفي بخدمات عيادة الأسنان مع أيقونات ومعلومات منظمة.","الجهة: عيادة الأسنان الظاهرة على التصميم"],
+["بوستر عيادة أسنان","تصميم بوستر ترويجي لخدمات تجميل وعلاج الأسنان مع صور توضيحية.","الجهة: عيادة الأسنان الظاهرة على التصميم"],
+["بوستر منفذ زمرد","تصميم بوستر إعلاني لمتجر/منفذ تجاري يعرض المنتجات والعروض.","الجهة: منفذ زمرد"]
+]};
+const labels={cnc:'إعلانات ضوئية CNC',social:'تصاميم سوشيال ميديا',print:'مطبوعات وبوسترات'};
 let current='cnc',index=0;
 const gallery=document.getElementById('gallery'),box=document.getElementById('lightbox'),lightimg=document.getElementById('lightimg');
-function showCategory(cat){current=cat;gallery.innerHTML='';document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.cat===cat;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});data[cat].forEach((src,i)=>{const el=document.createElement('button');el.className='tile';el.type='button';el.setAttribute('aria-label',`فتح ${labels[cat]} رقم ${i+1}`);const frame=document.createElement('span');frame.className='image-wrap';const img=document.createElement('img');img.src=src;img.alt=`${labels[cat]} رقم ${i+1}`;img.loading='lazy';frame.appendChild(img);const info=document.createElement('span');info.className='tile-info';const title=document.createElement('strong');title.textContent=labels[cat];const count=document.createElement('span');count.textContent=`WORK ${String(i+1).padStart(2,'0')}`;info.append(title,count);el.append(frame,info);el.addEventListener('click',()=>openImage(i));gallery.appendChild(el);requestAnimationFrame(()=>setTimeout(()=>el.classList.add('show'),Math.min(i*35,350)))});}
-function openImage(i){index=i;lightimg.src=data[current][index];box.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus()}
-function step(n){index=(index+n+data[current].length)%data[current].length;lightimg.src=data[current][index]}
+const detailcat=document.getElementById('detailcat'),detailtitle=document.getElementById('detailtitle'),detaildesc=document.getElementById('detaildesc'),detailclient=document.getElementById('detailclient');
+function showCategory(cat){current=cat;gallery.innerHTML='';document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.cat===cat;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});data[cat].forEach((src,i)=>{const w=works[cat][i];const el=document.createElement('button');el.className='tile';el.type='button';el.setAttribute('aria-label',`فتح ${w[0]}`);const frame=document.createElement('span');frame.className='image-wrap';const img=document.createElement('img');img.src=src;img.alt=w[0];img.loading='lazy';frame.appendChild(img);const info=document.createElement('span');info.className='tile-info';const title=document.createElement('strong');title.textContent=w[0];const count=document.createElement('span');count.textContent=`WORK ${String(i+1).padStart(2,'0')}`;info.append(title,count);el.append(frame,info);el.addEventListener('click',()=>openImage(i));gallery.appendChild(el)});}
+function openImage(i){index=i;const w=works[current][index];lightimg.src=data[current][index];lightimg.alt=w[0];detailcat.textContent=labels[current];detailtitle.textContent=w[0];detaildesc.textContent=w[1];detailclient.textContent=w[2];box.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus()}
+function step(n){index=(index+n+data[current].length)%data[current].length;openImage(index)}
 function closeBox(){box.classList.remove('open');document.body.style.overflow=''}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showCategory(b.dataset.cat)));
 document.getElementById('close').onclick=closeBox;document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);box.addEventListener('click',e=>{if(e.target===box)closeBox()});document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')closeBox();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
