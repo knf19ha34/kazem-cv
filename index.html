@@ -28,10 +28,9 @@ footer{text-align:center;border-top:1px solid var(--line);padding:23px;color:#98
 @media(max-width:440px){.gallery{grid-template-columns:1fr}.tile .image-wrap{aspect-ratio:1.3}.topmeta>div:nth-child(2){display:none}.hero-number{left:calc(50% - 180px);font-size:330px;top:155px}.portrait{height:330px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-.tile{animation:tileIn .55s both;will-change:transform}
-.tile:nth-child(3n+2){animation-delay:.05s}.tile:nth-child(3n){animation-delay:.1s}
-@keyframes tileIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-.tile:hover{transform:translateY(-6px) scale(1.012)}
+.tile{animation:none!important;opacity:1!important;transform:translateY(0);will-change:transform;cursor:pointer!important;transition:transform .28s ease,border-color .25s,box-shadow .25s!important}
+.tile:hover{transform:translateY(-7px) scale(1.012)!important;border-color:#25c783;box-shadow:0 18px 38px #0009}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .detail-panel{width:min(920px,96vw);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:center;background:#0d1911;border:1px solid #d7ad4b66;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000b;animation:pop .25s}
 .detail-panel img{width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:#050906}
 .detail-copy{text-align:right;padding:10px}
@@ -69,21 +68,20 @@ const data={
 };
 const works={
 cnc:[
-["واجهة مضيئة – Basra Bowling Center","تصميم وتنفيذ واجهة إعلانية مضيئة لمركز البولينغ، مع إبراز الشعار والهوية بالإنارة.","الجهة: Basra Bowling Center"],
-["يافطة واجهة بخط عربي","تصميم واجهة خارجية بحروف عربية بارزة وتوزيع أفقي مناسب للمبنى.","الجهة: غير محددة بالصورة"],
-["لوحة واجهة مركز تجاري","تصميم لوحة تعريفية لواجهة محل، مع تنظيم اسم النشاط والمعلومات البصرية.","الجهة: اسم المركز ظاهر على اللوحة"],
-["لوحة مضيئة – شركة جبار عامر عبد","تصميم لوحة ضوئية لواجهة شركة، مع إبراز الاسم والخدمات وأرقام التواصل.","الجهة: شركة جبار عامر عبد"],
-["واجهة كافيتريا نور النبوة","تصميم واجهة مضيئة لكافيتريا، بألوان بارزة وعناصر مناسبة لطبيعة النشاط.","الجهة: كافيتريا نور النبوة"],
-["لوحة صيانة وتبريد – التسهيل","تصميم لوحة مضيئة لمحل صيانة وتبريد، مع زخرفة علوية وتباين واضح للنص.","الجهة: التسهيل"],
-["لوحة شاورما الزعيم","تصميم لوحة إعلانية مضيئة لمطعم شاورما، مع سهم إرشادي وبيانات التواصل.","الجهة: شاورما الزعيم"],
-["واجهة مكتبة","تصميم لوحة واجهة خارجية لمكتبة، مع إبراز الاسم والخدمات بخط واضح.","الجهة: اسم المكتبة ظاهر بالصورة"],
-["واجهة مطعم Ja'toma","تصميم حروف مضيئة لواجهة مطعم، مع دمج الشعار والعناصر البصرية للعلامة.","الجهة: Ja'toma"],
-["واجهة مطعم Ja'toma – زاوية ثانية","تطبيق بصري آخر لهوية المطعم على الواجهة الخارجية مع توزيع الحروف والإضاءة.","الجهة: Ja'toma"],
-["لوحة دكان القطة للتبريد والتكييف","تصميم لوحة مضيئة لمحل خدمات التبريد والتكييف، مع ترتيب الاسم والخدمات.","الجهة: دكان القطة"],
-["لوحة مطبعة العرّاب – ضوئي CNC","تصميم لوحة حروف وزخارف مضيئة لمطبعة العرّاب، مع إبراز الاسم بإضاءة لونية واضحة.","الجهة: مطبعة العرّاب"],
-["لوحة الرحمن للأجهزة الكهربائية","تصميم لوحة مضيئة لمحل أجهزة كهربائية، مع إظهار الاسم والعلامات التجارية.","الجهة: الرحمن للأجهزة الكهربائية"],
-["لوحة واجهة محل – حروف مضيئة","تصميم لوحة واجهة تجارية مضيئة بألوان متعددة وحروف بارزة لزيادة وضوح المحل ليلاً.","الجهة: اسم المحل ظاهر بالصورة"]
-],
+["تصميم داخلي لمركز البصرة للبولنك","تصميم داخلي وهوية بصرية لمركز البصرة للبولنك، مع إبراز الاسم والعناصر التعريفية.","الجهة: مركز البصرة للبولنك"],
+["تصميم ضوئي – ورقة عنب","تصميم واجهة ضوئية لعلامة ورقة عنب، بحروف بارزة وتوزيع واضح للاسم.","الجهة: ورقة عنب"],
+["تصميم ضوئي – مركز حازم التميمي","تصميم لوحة ضوئية تعريفية للمركز مع إبراز الاسم على الواجهة.","الجهة: مركز حازم التميمي"],
+["تصميم ضوئي – شركة حيدر عبدالعامر","تصميم واجهة إعلانية مضيئة للشركة مع ترتيب الاسم والعناصر التعريفية.","الجهة: شركة حيدر عبدالعامر"],
+["تصميم ضوئي – كافتيريا نور النبوة","تصميم واجهة مضيئة لكافتيريا نور النبوة بألوان واضحة تناسب النشاط.","الجهة: كافتيريا نور النبوة"],
+["تصميم ضوئي – صياغة ومجوهرات التساهل","تصميم لوحة واجهة لمحل صياغة ومجوهرات مع إبراز اسم المحل.","الجهة: صياغة ومجوهرات التساهل"],
+["تصميم ضوئي – مطعم تعتومة","تصميم حروف ولوحة مضيئة لمطعم تعتومة على واجهة المحل.","الجهة: مطعم تعتومة"],
+["تصميم ضوئي – الرؤية الذكية","تصميم لوحة مضيئة للعلامة مع إبراز الاسم بشكل واضح.","الجهة: الرؤية الذكية"],
+["تصميم ضوئي – الرحمن","تصميم واجهة مضيئة باسم الرحمن، مع توزيع بصري واضح للحروف.","الجهة: الرحمن"],
+["تصميم ضوئي – مطبعة العراب","تصميم لوحة ضوئية لمطبعة العراب مع إبراز الاسم على الواجهة.","الجهة: مطبعة العراب"],
+["تصميم ضوئي – شاورما الزعيم","تصميم واجهة مضيئة لمطعم شاورما الزعيم، مع إبراز الاسم والعناصر الإعلانية.","الجهة: شاورما الزعيم"],
+["واجهة إعلانية مضيئة – مشروع CNC 12","تصميم واجهة إعلانية بحروف بارزة وإضاءة مناسبة للاستخدام الخارجي.","الجهة: مشروع ضوئي CNC"],
+["واجهة إعلانية مضيئة – مشروع CNC 13","تصميم لوحة ضوئية تجارية مع توزيع واضح للاسم والعناصر البصرية.","الجهة: مشروع ضوئي CNC"],
+["واجهة إعلانية مضيئة – مشروع CNC 14","تصميم واجهة مضيئة بحروف بارزة وتفاصيل مناسبة للموقع.","الجهة: مشروع ضوئي CNC"],
 social:[
 ["هوية NatureNest – الشعار","تصميم شعار لعلامة NatureNest بأسلوب نباتي هادئ يعكس الطابع الطبيعي.","الجهة: NatureNest"],
 ["تصميم شعار Qimma – فكرة بصرية","تطوير فكرة شعار كتابية لعلامة Qimma باستخدام معالجة خطية عربية/إنجليزية.","الجهة: Qimma"],
@@ -124,10 +122,11 @@ const labels={cnc:'إعلانات ضوئية CNC',social:'تصاميم سوشي�
 let current='cnc',index=0;
 const gallery=document.getElementById('gallery'),box=document.getElementById('lightbox'),lightimg=document.getElementById('lightimg');
 const detailcat=document.getElementById('detailcat'),detailtitle=document.getElementById('detailtitle'),detaildesc=document.getElementById('detaildesc'),detailclient=document.getElementById('detailclient');
-function showCategory(cat){current=cat;gallery.innerHTML='';document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.cat===cat;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});data[cat].forEach((src,i)=>{const w=works[cat][i];const el=document.createElement('button');el.className='tile';el.type='button';el.setAttribute('aria-label',`فتح ${w[0]}`);const frame=document.createElement('span');frame.className='image-wrap';const img=document.createElement('img');img.src=src;img.alt=w[0];img.loading='lazy';frame.appendChild(img);const info=document.createElement('span');info.className='tile-info';const title=document.createElement('strong');title.textContent=w[0];const count=document.createElement('span');count.textContent=`WORK ${String(i+1).padStart(2,'0')}`;info.append(title,count);el.append(frame,info);el.addEventListener('click',()=>openImage(i));gallery.appendChild(el)});}
+function showCategory(cat){current=cat;gallery.innerHTML='';document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.cat===cat;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});data[cat].forEach((src,i)=>{const w=works[cat][i];const el=document.createElement('button');el.className='tile';el.type='button';el.dataset.index=String(i);el.setAttribute('aria-label','فتح تفاصيل '+w[0]);const frame=document.createElement('span');frame.className='image-wrap';const img=document.createElement('img');img.src=src;img.alt=w[0];img.loading='lazy';frame.appendChild(img);const info=document.createElement('span');info.className='tile-info';const title=document.createElement('strong');title.textContent=w[0];const count=document.createElement('span');count.textContent='اضغط للتفاصيل';info.append(title,count);el.append(frame,info);gallery.appendChild(el)});}
 function openImage(i){index=i;const w=works[current][index];lightimg.src=data[current][index];lightimg.alt=w[0];detailcat.textContent=labels[current];detailtitle.textContent=w[0];detaildesc.textContent=w[1];detailclient.textContent=w[2];box.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus()}
 function step(n){index=(index+n+data[current].length)%data[current].length;openImage(index)}
 function closeBox(){box.classList.remove('open');document.body.style.overflow=''}
+gallery.addEventListener('click',e=>{const tile=e.target.closest('.tile');if(!tile||!gallery.contains(tile))return;openImage(Number(tile.dataset.index))});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showCategory(b.dataset.cat)));
 document.getElementById('close').onclick=closeBox;document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);box.addEventListener('click',e=>{if(e.target===box)closeBox()});document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')closeBox();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
 let touch=0;box.addEventListener('touchstart',e=>touch=e.changedTouches[0].clientX,{passive:true});box.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>45)step(dx<0?1:-1)},{passive:true});
